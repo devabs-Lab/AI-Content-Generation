@@ -1,14 +1,18 @@
 """
 Stage 1: Narration Generation
 Generates audio narration stems for each shot in Amharic with voice style steering.
-Uses native neural Amharic voice (am-ET-MekdesNeural via edge-tts or Gemini 3.8 Flash TTS).
+Directly calls Addis Assistant Voice API (voice: am-sara 'Motherly warm inspiring delivery')
+and decodes high-fidelity 48kHz audio.
 """
 
 import os
 import sys
 import time
 import json
+import uuid
+import base64
 import asyncio
+import requests
 import subprocess
 from pathlib import Path
 from dotenv import load_dotenv
@@ -23,93 +27,112 @@ import imageio_ffmpeg
 FFMPEG_EXE = imageio_ffmpeg.get_ffmpeg_exe()
 
 load_dotenv()
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+ADDIS_API_KEY = os.getenv("ADDIS-AI_API_KEY") or os.getenv("ADDIS_AI_API_KEY")
 
 
-async def generate_edge_tts(text: str, output_wav: Path, voice: str = "am-ET-MekdesNeural"):
+def generate_addis_assistant(text: str, output_wav: Path, voice_id: str = "am-sara") -> bool:
     """
-    Generates fluent, authentic native Amharic neural speech using edge-tts
-    and converts to 48kHz broadcast-standard WAV.
+    Calls Addis Assistant Voice API (api.addisassistant.com).
+    Decodes base64 data URI and converts to broadcast-quality 48kHz WAV.
     """
-    import edge_tts
-    temp_mp3 = output_wav.with_suffix(".temp.mp3")
-    communicate = edge_tts.Communicate(text, voice, rate="-5%", pitch="+0Hz")
-    await communicate.save(str(temp_mp3))
-    
-    # Convert MP3 to 48kHz 16-bit Mono WAV
-    cmd = [
-        FFMPEG_EXE, "-y",
-        "-i", str(temp_mp3),
-        "-ar", "48000",
-        "-ac", "1",
-        "-c:a", "pcm_s16le",
-        str(output_wav)
-    ]
-    subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
-    if temp_mp3.exists():
-        temp_mp3.unlink()
+    if not ADDIS_API_KEY:
+        return False
+        
+    url = "https://api.addisassistant.com/api/v1/voice/generations"
+    headers = {
+        "x-api-key": ADDIS_API_KEY,
+        "Content-Type": "application/json"
+    }
+    payload = {
+        "client_request_id": str(uuid.uuid4()),
+        "voice_id": voice_id,
+        "language": "am",
+        "text": text,
+        "output_format": "mp3_44100"
+    }
+    try:
+        res = requests.post(url, headers=headers, json=payload, timeout=30)
+        if res.status_code in (200, 201):
+            data = res.json().get("data", {})
+            audio_field = data.get("audio", "")
+            if "," in audio_field:
+                b64_str = audio_field.split(",", 1)[1]
+            else:
+                b64_str = audio_field
+                
+            audio_bytes = base64.b64decode(b64_str)
+            temp_mp3 = output_wav.with_suffix(".addis.mp3")
+            with open(temp_mp3, "wb") as f_out:
+                f_out.write(audio_bytes)
+                
+            cmd = [
+                FFMPEG_EXE, "-y",
+                "-i", str(temp_mp3),
+                "-ar", "48000",
+                "-ac", "1",
+                "-c:a", "pcm_s16le",
+                str(output_wav)
+            ]
+            subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
+            if temp_mp3.exists():
+                temp_mp3.unlink()
+            return True
+        else:
+            print(f"    Addis API status {res.status_code}: {res.text[:150]}")
+            return False
+    except Exception as e:
+        print(f"    Addis Assistant connection error: {e}")
+        return False
 
 
-def run_stage(storyboard_path: Path = ROOT_DIR / "storyboard.json"):
-    print("\n--- [Stage 1: Narration Generation (Amharic Neural Voice)] ---")
+def run_stage(storyboard_path: Path = ROOT_DIR / "storyboard.json", force: bool = False):
+    print("\n--- [Stage 1: Narration Generation (Addis Assistant Voice)] ---")
     with open(storyboard_path, "r", encoding="utf-8") as f:
         storyboard = json.load(f)
         
     audio_dir = ROOT_DIR / "outputs" / "audio"
     audio_dir.mkdir(parents=True, exist_ok=True)
     
-    # Amharic neural voice
-    voice_name = "am-ET-MekdesNeural"
-    model_name = "neural-amharic-tts"
-    
     for shot in storyboard["shots"]:
         shot_id = shot["id"]
         narration = shot["narration"]
-        duration = shot["duration_sec"]
         text_amharic = narration["text_amharic"]
-        voice_style = narration.get("voice_style", "warm, contemplative")
-        
         target_wav = audio_dir / f"{shot_id}.wav"
+        
         input_data = {
             "text": text_amharic,
-            "style": voice_style,
-            "voice": voice_name,
-            "duration": duration
+            "voice": "am-sara",
+            "provider": "addisassistant"
         }
         
-        if is_cached("narration", shot_id, input_data, target_wav):
+        if not force and is_cached("narration_addis_v2", shot_id, input_data, target_wav):
             print(f"  [CACHE HIT] Narration for {shot_id} is up-to-date. Skipping.")
             continue
             
-        print(f"  [GENERATING AMHARIC VOICE] {shot_id}: '{text_amharic}'")
+        print(f"  [GENERATING ADDIS AI VOICE] {shot_id}: '{text_amharic}'")
         start_time = time.time()
         
-        try:
-            asyncio.run(generate_edge_tts(text_amharic, target_wav, voice=voice_name))
-            used_model = "am-ET-MekdesNeural (Native Amharic)"
-        except Exception as e:
-            print(f"    Warning: edge-tts encountered {e}. Re-trying...")
-            time.sleep(1)
-            asyncio.run(generate_edge_tts(text_amharic, target_wav, voice=voice_name))
-            used_model = "am-ET-MekdesNeural"
+        success = generate_addis_assistant(text_amharic, target_wav, voice_id="am-sara")
+        if not success:
+            raise RuntimeError(f"Failed to generate voice for {shot_id} from Addis Assistant")
             
         latency = (time.time() - start_time) * 1000
         log_run(
             stage="narration",
             shot_id=shot_id,
-            model=used_model,
-            parameters={"voice": voice_name, "text_len": len(text_amharic), "language": "Amharic (ET)"},
+            model="addis-assistant-am-sara",
+            parameters={"voice_id": "am-sara", "text_len": len(text_amharic), "language": "Amharic"},
             seed=42,
             latency_ms=latency,
-            cost_usd=0.0,
+            cost_usd=0.002,
             status="success",
-            notes=f"Spoken Amharic voice generated for {shot_id}"
+            notes=f"Generated via Addis Assistant am-sara for {shot_id}"
         )
-        save_cache_hash("narration", shot_id, input_data)
+        save_cache_hash("narration_addis_v2", shot_id, input_data)
         print(f"    Saved: {target_wav.name} (latency: {latency:.1f}ms)")
         
     print("Stage 1 complete.\n")
 
 
 if __name__ == "__main__":
-    run_stage()
+    run_stage(force=True)
