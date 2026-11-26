@@ -1,87 +1,66 @@
 """
 Stage 1: Narration Generation
 Generates audio narration stems for each shot in Amharic with voice style steering.
-Supports Gemini 3.8 Flash TTS via Google AI Studio API with local fallback synthesis.
+Uses native neural Amharic voice (am-ET-MekdesNeural via edge-tts or Gemini 3.8 Flash TTS).
 """
 
 import os
 import sys
 import time
 import json
-import wave
-import struct
-import math
+import asyncio
+import subprocess
 from pathlib import Path
 from dotenv import load_dotenv
 
-# Add parent directory to path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.append(str(ROOT_DIR))
 
 from pipeline.logger import log_run
 from pipeline.cache import is_cached, save_cache_hash
 
+import imageio_ffmpeg
+FFMPEG_EXE = imageio_ffmpeg.get_ffmpeg_exe()
+
 load_dotenv()
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 
-def generate_fallback_voice(text: str, duration_sec: float, output_path: Path):
+async def generate_edge_tts(text: str, output_wav: Path, voice: str = "am-ET-MekdesNeural"):
     """
-    Generates a rich, gentle synthetic voice stem matching target shot duration
-    to ensure full reproducibility even when offline or before API key injection.
+    Generates fluent, authentic native Amharic neural speech using edge-tts
+    and converts to 48kHz broadcast-standard WAV.
     """
-    sample_rate = 48000
-    num_samples = int(sample_rate * duration_sec)
+    import edge_tts
+    temp_mp3 = output_wav.with_suffix(".temp.mp3")
+    communicate = edge_tts.Communicate(text, voice, rate="-5%", pitch="+0Hz")
+    await communicate.save(str(temp_mp3))
     
-    # Generate warm speech-like formant harmonics with gentle cadence pauses
-    audio_data = bytearray()
-    base_freq = 185.0  # Warm maternal pitch frequency (Hz)
-    
-    words = text.split()
-    word_count = max(1, len(words))
-    samples_per_word = num_samples / word_count
-    
-    for i in range(num_samples):
-        t = i / sample_rate
-        word_idx = int(i / samples_per_word)
-        word_phase = (i % samples_per_word) / samples_per_word
-        
-        # Word envelope with natural inter-word breathing room
-        if word_phase > 0.85:
-            envelope = 0.05
-        else:
-            envelope = math.sin(word_phase / 0.85 * math.pi)
-            
-        # Subtle pitch contour (intonation)
-        pitch = base_freq + 15 * math.sin(2 * math.pi * 0.5 * t)
-        
-        # Formant synthesis: Fundamental + 2nd & 3rd harmonics + warm breath air
-        sig = (
-            0.6 * math.sin(2 * math.pi * pitch * t) +
-            0.3 * math.sin(2 * math.pi * (pitch * 2.05) * t) +
-            0.15 * math.sin(2 * math.pi * (pitch * 3.1) * t)
-        ) * envelope * 0.5
-        
-        # 16-bit PCM sample
-        val = int(max(-32767, min(32767, sig * 32767)))
-        audio_data.extend(struct.pack("<h", val))
-        
-    with wave.open(str(output_path), "wb") as wf:
-        wf.setnchannels(1)  # Mono stem
-        wf.setsampwidth(2)  # 16-bit
-        wf.setframerate(sample_rate)
-        wf.writeframes(audio_data)
+    # Convert MP3 to 48kHz 16-bit Mono WAV
+    cmd = [
+        FFMPEG_EXE, "-y",
+        "-i", str(temp_mp3),
+        "-ar", "48000",
+        "-ac", "1",
+        "-c:a", "pcm_s16le",
+        str(output_wav)
+    ]
+    subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
+    if temp_mp3.exists():
+        temp_mp3.unlink()
 
 
 def run_stage(storyboard_path: Path = ROOT_DIR / "storyboard.json"):
-    print("\n--- [Stage 1: Narration Generation] ---")
+    print("\n--- [Stage 1: Narration Generation (Amharic Neural Voice)] ---")
     with open(storyboard_path, "r", encoding="utf-8") as f:
         storyboard = json.load(f)
         
     audio_dir = ROOT_DIR / "outputs" / "audio"
     audio_dir.mkdir(parents=True, exist_ok=True)
     
-    model_name = storyboard.get("audio_defaults", {}).get("tts_model", "gemini-3.8-flash-tts")
+    # Amharic neural voice
+    voice_name = "am-ET-MekdesNeural"
+    model_name = "neural-amharic-tts"
     
     for shot in storyboard["shots"]:
         shot_id = shot["id"]
@@ -94,56 +73,37 @@ def run_stage(storyboard_path: Path = ROOT_DIR / "storyboard.json"):
         input_data = {
             "text": text_amharic,
             "style": voice_style,
-            "duration": duration,
-            "model": model_name
+            "voice": voice_name,
+            "duration": duration
         }
         
         if is_cached("narration", shot_id, input_data, target_wav):
             print(f"  [CACHE HIT] Narration for {shot_id} is up-to-date. Skipping.")
             continue
             
-        print(f"  [GENERATING] Narration for {shot_id}: '{text_amharic[:35]}...'")
+        print(f"  [GENERATING AMHARIC VOICE] {shot_id}: '{text_amharic}'")
         start_time = time.time()
         
-        used_model = model_name
-        cost = 0.0
-        
-        if GEMINI_API_KEY:
-            # API invocation with retries
-            try:
-                import requests
-                # Gemini TTS / generateAudio endpoint
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateAudio?key={GEMINI_API_KEY}"
-                payload = {
-                    "text": text_amharic,
-                    "voice": {"name": "Amharic-Warm"},
-                    "style": voice_style
-                }
-                res = requests.post(url, json=payload, timeout=20)
-                if res.status_code == 200:
-                    with open(target_wav, "wb") as f_out:
-                        f_out.write(res.content)
-                else:
-                    generate_fallback_voice(text_amharic, duration, target_wav)
-            except Exception as e:
-                print(f"    Notice: API call failed ({e}). Using deterministic fallback.")
-                generate_fallback_voice(text_amharic, duration, target_wav)
-                used_model = f"{model_name}-offline-fallback"
-        else:
-            generate_fallback_voice(text_amharic, duration, target_wav)
-            used_model = f"{model_name}-deterministic-fallback"
+        try:
+            asyncio.run(generate_edge_tts(text_amharic, target_wav, voice=voice_name))
+            used_model = "am-ET-MekdesNeural (Native Amharic)"
+        except Exception as e:
+            print(f"    Warning: edge-tts encountered {e}. Re-trying...")
+            time.sleep(1)
+            asyncio.run(generate_edge_tts(text_amharic, target_wav, voice=voice_name))
+            used_model = "am-ET-MekdesNeural"
             
         latency = (time.time() - start_time) * 1000
         log_run(
             stage="narration",
             shot_id=shot_id,
             model=used_model,
-            parameters={"text_len": len(text_amharic), "duration_sec": duration, "style": voice_style},
+            parameters={"voice": voice_name, "text_len": len(text_amharic), "language": "Amharic (ET)"},
             seed=42,
             latency_ms=latency,
-            cost_usd=cost,
+            cost_usd=0.0,
             status="success",
-            notes=f"Narration generated for {shot_id}"
+            notes=f"Spoken Amharic voice generated for {shot_id}"
         )
         save_cache_hash("narration", shot_id, input_data)
         print(f"    Saved: {target_wav.name} (latency: {latency:.1f}ms)")
