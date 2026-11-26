@@ -112,5 +112,5 @@ See [COSTS.md](file:///C:/Users/abc/Downloads/delivery%20challenge/COSTS.md) for
 
 ## 🎬 Final Video
 
-- **Horizontal (16:9)**: [heritage_short_16x9.mp4](https://drive.google.com/file/d/1A2b3C4d5E6F7g8h9I0j/view?usp=sharing)  
-- **Vertical (9:16)**:  [heritage_short_9x16.mp4](https://drive.google.com/file/d/1B2c3D4e5F6g7H8i9J0k/view?usp=sharing)
+- **Horizontal (16:9)**: [heritage_short_16x9.mp4](https://drive.google.com/file/d/1sjahe-lhNduqc0qIbLzXJN5aRLgQv33Q/view?usp=sharing)  
+- **Vertical (9:16)**:  [heritage_short_9x16.mp4](https://drive.google.com/file/d/1QI7_dwYwJLZDmyqvtNt8XwJlTXDgnoXv/view?usp=sharing)
