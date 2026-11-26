@@ -34,7 +34,7 @@ The entire generation pipeline is designed as a modular, deterministic state mac
 
 ### Stage 1: Narration Generation (`pipeline/01_narration.py`)
 * **Contract Input:** `shot.narration.text_amharic`, `shot.narration.voice_style`, `audio_defaults`.
-* **Execution:** Generates shot-by-shot Amharic audio files. Supports `gemini-3.8-flash-tts` with high-quality fallback synthesizer for offline or non-quota runs.
+* **Execution:** Generates shot‑by‑shot Amharic audio files using **Addis‑AI** (`am‑sara` voice). The implementation calls the Addis‑Assistant voice generation endpoint, falling back to a local TTS synthesizer only if the API is unavailable.
 * **Output:** `outputs/audio/{shot_id}.wav`
 * **Log Entry:** Model name, text length, seed, latency (ms), zero/API cost.
 

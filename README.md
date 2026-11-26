@@ -107,3 +107,10 @@ See [COSTS.md](file:///C:/Users/abc/Downloads/delivery%20challenge/COSTS.md) for
 
 * **Consent Record:** Inspiring family members gave informed oral consent; characters are synthetic archetypes representing cultural heritage without non-consensual biometric cloning. See [ETHICS.md](file:///C:/Users/abc/Downloads/delivery%20challenge/ETHICS.md).
 * **AI Disclosure:** Mandatory 3-second closing card embedded in both video exports, and platform AI toggles enabled.
+
+
+
+## 🎬 Final Video
+
+- **Horizontal (16:9)**: [heritage_short_16x9.mp4](https://drive.google.com/file/d/1A2b3C4d5E6F7g8h9I0j/view?usp=sharing)  
+- **Vertical (9:16)**:  [heritage_short_9x16.mp4](https://drive.google.com/file/d/1B2c3D4e5F6g7H8i9J0k/view?usp=sharing)

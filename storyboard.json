@@ -1,17 +1,20 @@
 {
   "title": "የምጣዱ ጣዕም (The Taste of the Mitad)",
-  "version": "1.0.0",
-  "target_aspect_ratios": ["16:9", "9:16"],
-  "total_target_duration_sec": 72.0,
+  "version": "1.1.0",
+  "target_aspect_ratios": [
+    "16:9",
+    "9:16"
+  ],
+  "total_target_duration_sec": 79.0,
   "style_block": "Cinematic 35mm film still, warm earthy color palette, natural golden hour lighting mixed with embers glow, organic texture, soft depth of field, authentic Ethiopian rural/semi-urban kitchen architecture, subtle atmospheric dust and steam particles, high realism, documentary feel.",
   "character_definition": {
-    "name": "Emaye (Mother)",
-    "appearance": "Ethiopian woman in her late 40s, warm eyes, serene and hardworking expression, hair gently wrapped in a traditional soft white netela headscarf, weathered but tender hands.",
-    "wardrobe": "Traditional white Ethiopian cotton habesha kemis with subtle embroidered neckline border, simple and functional."
+    "name": "Emaye (Mother) and Children",
+    "appearance": "Ethiopian mother in her late 40s in traditional netela headscarf, and two young Ethiopian children (boy and girl) with wide joyful smiles.",
+    "wardrobe": "Traditional white Ethiopian cotton habesha kemis and simple everyday clothes."
   },
   "audio_defaults": {
-    "tts_model": "gemini-3.8-flash-tts",
-    "voice_name": "Amharic-Warm-Female",
+    "tts_model": "addis-assistant-am-sara",
+    "voice_name": "am-sara",
     "sample_rate": 48000,
     "target_lufs": -14.0,
     "true_peak_db": -1.0
@@ -126,7 +129,7 @@
       "image_prompt": "Mother setting down the woven lid beside the mitad, smiling tenderly knowingly to herself, letting the very last thin layer of injera remain flat on the hot earthenware griddle as the fire settles into glowing embers. Soft chiaroscuro lighting, emotional resonance.",
       "motion_prompt": "Camera locked off, mother's subtle loving glance toward the doorway, quiet smoke curling gently.",
       "narration": {
-        "text_amharic": "ጋግታ ስትጨርስ፡ የመጨረሻዋን ስስ እንጀራ እሳቱ ላይ ለብቻዋ ትተዋታለች።",
+        "text_amharic": "ጋግራ ስትጨርስ፡ የመጨረሻዋን ስስ እንጀራ እሳቱ ላይ ለብቻዋ ትተዋታለች።",
         "subtitle_english": "When the baking ends, she leaves the very last thin injera alone over the coals.",
         "voice_style": "reverent, affectionate, heartwarming"
       },
@@ -160,13 +163,13 @@
     {
       "id": "shot_08",
       "shot_number": 8,
-      "duration_sec": 9.0,
+      "duration_sec": 8.0,
       "shot_type": "close_up",
       "camera_motion": "slow_pull_back",
       "image_prompt": "Mother's gentle weathered hands lifting and breaking the golden crispy toasted injera crust in half with a visible clean snap, small fragments falling, passing the warm crunchy pieces to the small eager hands of her smiling children. Golden hour light bathing their connected hands, sheer warmth and love.",
       "motion_prompt": "Slow pull back from the breaking crispy crust to reveal mother and children smiling warmly together.",
       "narration": {
-        "text_amharic": "እጇን ሰዳ ቆርሳ ስታካፍለን፡ ያ ጥርት ያለ ጣፋጭ ቆርቆር፡ የመላው ቤታችን እና የፍቅር ጣዕም ነው።",
+        "text_amharic": "እጇን ሰዳ ቆርሳ ስታካፍለን፡ ያ ጥርት ያለ ጣፋጭ ድርቆሽ፡ የመላው ቤታችን እና የፍቅር ጣዕም ነው።",
         "subtitle_english": "Breaking it between her hands to share: that sweet, crunchy crust is the enduring taste of home.",
         "voice_style": "deep emotional payoff, resonant, peaceful"
       },
@@ -176,6 +179,26 @@
         "volume_db": -4.0
       },
       "rationale": "Emotional resolution: food as love, generational memory, and cultural belonging."
+    },
+    {
+      "id": "shot_09",
+      "shot_number": 9,
+      "duration_sec": 8.0,
+      "shot_type": "medium_close_up",
+      "camera_motion": "slow_push_in",
+      "image_prompt": "Warm golden morning light shining on young Ethiopian children sitting happily together beside the warm clay mitad, holding and eating the crispy toasted injera crust with big smiles and laughter, crunching the golden pieces joyfully, authentic family warmth and childhood nostalgia. 35mm documentary photograph.",
+      "motion_prompt": "Slow push in on the smiling children happily crunching the crispy dried injera together by the warm mitad.",
+      "narration": {
+        "text_amharic": "በጣቶቻችን ይዘን እየቆረጠምን፡ የልጅነታችን እና የፍቅራችን ጣፋጭ ትዝታ ሆነ።",
+        "subtitle_english": "Crunching it between our fingers, it became our sweetest memory of childhood and love.",
+        "voice_style": "warm, happy, nostalgic"
+      },
+      "music_cue": {
+        "theme": "tizita_warm_outro",
+        "duck_under_voice": true,
+        "volume_db": -4.0
+      },
+      "rationale": "Final story resolution: the children eating and savoring the dried injera together with joy."
     }
   ]
 }

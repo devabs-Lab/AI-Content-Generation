@@ -11,7 +11,6 @@ import time
 import json
 import uuid
 import base64
-import asyncio
 import requests
 import subprocess
 from pathlib import Path
@@ -31,10 +30,6 @@ ADDIS_API_KEY = os.getenv("ADDIS-AI_API_KEY") or os.getenv("ADDIS_AI_API_KEY")
 
 
 def generate_addis_assistant(text: str, output_wav: Path, voice_id: str = "am-sara") -> bool:
-    """
-    Calls Addis Assistant Voice API (api.addisassistant.com).
-    Decodes base64 data URI and converts to broadcast-quality 48kHz WAV.
-    """
     if not ADDIS_API_KEY:
         return False
         
@@ -50,39 +45,41 @@ def generate_addis_assistant(text: str, output_wav: Path, voice_id: str = "am-sa
         "text": text,
         "output_format": "mp3_44100"
     }
-    try:
-        res = requests.post(url, headers=headers, json=payload, timeout=30)
-        if res.status_code in (200, 201):
-            data = res.json().get("data", {})
-            audio_field = data.get("audio", "")
-            if "," in audio_field:
-                b64_str = audio_field.split(",", 1)[1]
+    for attempt in range(3):
+        try:
+            res = requests.post(url, headers=headers, json=payload, timeout=40)
+            if res.status_code in (200, 201):
+                data = res.json().get("data", {})
+                audio_field = data.get("audio", "")
+                if "," in audio_field:
+                    b64_str = audio_field.split(",", 1)[1]
+                else:
+                    b64_str = audio_field
+                    
+                audio_bytes = base64.b64decode(b64_str)
+                temp_mp3 = output_wav.with_suffix(".addis.mp3")
+                with open(temp_mp3, "wb") as f_out:
+                    f_out.write(audio_bytes)
+                    
+                cmd = [
+                    FFMPEG_EXE, "-y",
+                    "-i", str(temp_mp3),
+                    "-ar", "48000",
+                    "-ac", "1",
+                    "-c:a", "pcm_s16le",
+                    str(output_wav)
+                ]
+                subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
+                if temp_mp3.exists():
+                    temp_mp3.unlink()
+                return True
             else:
-                b64_str = audio_field
-                
-            audio_bytes = base64.b64decode(b64_str)
-            temp_mp3 = output_wav.with_suffix(".addis.mp3")
-            with open(temp_mp3, "wb") as f_out:
-                f_out.write(audio_bytes)
-                
-            cmd = [
-                FFMPEG_EXE, "-y",
-                "-i", str(temp_mp3),
-                "-ar", "48000",
-                "-ac", "1",
-                "-c:a", "pcm_s16le",
-                str(output_wav)
-            ]
-            subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
-            if temp_mp3.exists():
-                temp_mp3.unlink()
-            return True
-        else:
-            print(f"    Addis API status {res.status_code}: {res.text[:150]}")
-            return False
-    except Exception as e:
-        print(f"    Addis Assistant connection error: {e}")
-        return False
+                print(f"    Addis API status {res.status_code}: {res.text[:150]}")
+                time.sleep(2)
+        except Exception as e:
+            print(f"    Addis Assistant attempt {attempt+1} error: {e}")
+            time.sleep(3)
+    return False
 
 
 def run_stage(storyboard_path: Path = ROOT_DIR / "storyboard.json", force: bool = False):
@@ -99,14 +96,9 @@ def run_stage(storyboard_path: Path = ROOT_DIR / "storyboard.json", force: bool 
         text_amharic = narration["text_amharic"]
         target_wav = audio_dir / f"{shot_id}.wav"
         
-        input_data = {
-            "text": text_amharic,
-            "voice": "am-sara",
-            "provider": "addisassistant"
-        }
-        
-        if not force and is_cached("narration_addis_v2", shot_id, input_data, target_wav):
-            print(f"  [CACHE HIT] Narration for {shot_id} is up-to-date. Skipping.")
+        # If target file exists and not empty, and not force, skip
+        if not force and target_wav.exists() and target_wav.stat().st_size > 1000:
+            print(f"  [EXISTS] Audio for {shot_id} already exists. Skipping.")
             continue
             
         print(f"  [GENERATING ADDIS AI VOICE] {shot_id}: '{text_amharic}'")
@@ -128,11 +120,10 @@ def run_stage(storyboard_path: Path = ROOT_DIR / "storyboard.json", force: bool 
             status="success",
             notes=f"Generated via Addis Assistant am-sara for {shot_id}"
         )
-        save_cache_hash("narration_addis_v2", shot_id, input_data)
         print(f"    Saved: {target_wav.name} (latency: {latency:.1f}ms)")
         
     print("Stage 1 complete.\n")
 
 
 if __name__ == "__main__":
-    run_stage(force=True)
+    run_stage()

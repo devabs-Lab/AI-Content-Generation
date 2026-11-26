@@ -6,6 +6,8 @@
 outputs/.cache/
 __pycache__/
 *.pyc
+AI-Content Generation.pdf
+
 
 # OS generated files
 .DS_Store

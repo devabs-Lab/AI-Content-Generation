@@ -1,31 +1,35 @@
 1
-00:00:00,000 --> 00:00:08,800
+00:00:00,000 --> 00:00:08,850
 At dawn, the house is cloaked in quiet. But my mother was awake before the night ended.
 
 2
-00:00:09,000 --> 00:00:17,800
+00:00:09,000 --> 00:00:17,850
 The fermented teff batter is ready. She stokes the coals, warming the earthenware mitad.
 
 3
-00:00:18,000 --> 00:00:26,800
+00:00:18,000 --> 00:00:26,850
 She swirls the batter in graceful circles; the familiar sizzle and sweet steam fill the room.
 
 4
-00:00:27,000 --> 00:00:35,800
+00:00:27,000 --> 00:00:35,850
 As the warm sourdough aroma drifts outside, we line up silently by the doorway, waiting.
 
 5
-00:00:36,000 --> 00:00:44,800
+00:00:36,000 --> 00:00:44,850
 The soft injera are stacked high in the woven mesob; but our eyes are on something else.
 
 6
-00:00:45,000 --> 00:00:53,800
+00:00:45,000 --> 00:00:53,850
 When the baking ends, she leaves the very last thin injera alone over the coals.
 
 7
-00:00:54,000 --> 00:01:02,800
+00:00:54,000 --> 00:01:02,850
 In the dying warmth, it slowly dries; its golden edges curl crisp and brittle.
 
 8
-00:01:03,000 --> 00:01:11,800
+00:01:03,000 --> 00:01:10,850
 Breaking it between her hands to share: that sweet, crunchy crust is the enduring taste of home.
+
+9
+00:01:11,000 --> 00:01:18,850
+Crunching it between our fingers, it became our sweetest memory of childhood and love.
