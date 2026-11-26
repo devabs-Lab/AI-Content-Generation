@@ -1,0 +1,181 @@
+{
+  "title": "የምጣዱ ጣዕም (The Taste of the Mitad)",
+  "version": "1.0.0",
+  "target_aspect_ratios": ["16:9", "9:16"],
+  "total_target_duration_sec": 72.0,
+  "style_block": "Cinematic 35mm film still, warm earthy color palette, natural golden hour lighting mixed with embers glow, organic texture, soft depth of field, authentic Ethiopian rural/semi-urban kitchen architecture, subtle atmospheric dust and steam particles, high realism, documentary feel.",
+  "character_definition": {
+    "name": "Emaye (Mother)",
+    "appearance": "Ethiopian woman in her late 40s, warm eyes, serene and hardworking expression, hair gently wrapped in a traditional soft white netela headscarf, weathered but tender hands.",
+    "wardrobe": "Traditional white Ethiopian cotton habesha kemis with subtle embroidered neckline border, simple and functional."
+  },
+  "audio_defaults": {
+    "tts_model": "gemini-3.8-flash-tts",
+    "voice_name": "Amharic-Warm-Female",
+    "sample_rate": 48000,
+    "target_lufs": -14.0,
+    "true_peak_db": -1.0
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "shot_number": 1,
+      "duration_sec": 9.0,
+      "shot_type": "establishing_shot",
+      "camera_motion": "slow_push_in",
+      "image_prompt": "Quiet early morning dawn inside a warm traditional Ethiopian kitchen, soft blue morning daylight streaming through a wooden slatted window, earthenware pots on shelves, glowing red eucalyptus charcoal embers under a traditional clay mitad, ethereal morning smoke rising gently into atmospheric light shafts. 35mm cinematic photograph.",
+      "motion_prompt": "Camera pushes in very slowly toward the warm glowing embers, gentle smoke drifting upward calmly, quiet morning stillness.",
+      "narration": {
+        "text_amharic": "ጎህ ሲቀድ ቤቱ ጸጥታ ለብሷል። እናቴ ግን ከጨለማው ቀድማ ነቅታለች።",
+        "subtitle_english": "At dawn, the house is cloaked in quiet. But my mother was awake before the night ended.",
+        "voice_style": "warm, contemplative, intimate, slow paced"
+      },
+      "music_cue": {
+        "theme": "tizita_intro_krar_solo",
+        "duck_under_voice": true,
+        "volume_db": -6.0
+      },
+      "rationale": "Establishes the tranquil world, the time of day, and the mother's unseen devotion before the day begins."
+    },
+    {
+      "id": "shot_02",
+      "shot_number": 2,
+      "duration_sec": 9.0,
+      "shot_type": "medium_shot",
+      "camera_motion": "slow_pan_right",
+      "image_prompt": "Ethiopian mother in traditional netela headscarf leaning gently over a large clay bowl of fermented teff batter with bubbling texture, wooden ladle held in hand, the round clay baking mitad glowing with heat beside her, golden firelight dancing across her focused, serene face. Warm cinematic lighting, shallow depth of field.",
+      "motion_prompt": "Slow smooth pan right following her arm as she stirs the bubbling teff batter and turns toward the hot mitad.",
+      "narration": {
+        "text_amharic": "የቦካው የጤፍ ሊጥ ተዘጋጅቷል። እሳቱን አቀጣጥላ የሸክላ ምጣዱን ታሞቃለች።",
+        "subtitle_english": "The fermented teff batter is ready. She stokes the coals, warming the earthenware mitad.",
+        "voice_style": "gentle, descriptive, rhythmic"
+      },
+      "music_cue": {
+        "theme": "gentle_acoustic_pulse",
+        "duck_under_voice": true,
+        "volume_db": -6.0
+      },
+      "rationale": "Introduces the protagonist and the physical craftsmanship of preparing the sacred staple food."
+    },
+    {
+      "id": "shot_03",
+      "shot_number": 3,
+      "duration_sec": 9.0,
+      "shot_type": "medium_close_up",
+      "camera_motion": "slow_push_in",
+      "image_prompt": "Top-down angled medium close-up of a circular black clay mitad griddle, skilled hands pouring fermented teff batter in a perfect graceful expanding spiral from an earthen jug, the batter sizzling instantly upon touch with delicate steam bursts rising. High detail food cinematography, warm glowing rim light.",
+      "motion_prompt": "Slow push in on the expanding batter spiral as tiny steam bursts rise from the hot clay surface.",
+      "narration": {
+        "text_amharic": "ሊጡን በክብ አዙራ ስታፈሰው፡ ያ የተለመደው የጣፈጠ ሲቃና ጭስ ክፍሉን ይሞላዋል።",
+        "subtitle_english": "She swirls the batter in graceful circles; the familiar sizzle and sweet steam fill the room.",
+        "voice_style": "expressive, warm sensory resonance"
+      },
+      "music_cue": {
+        "theme": "pentatonic_swells",
+        "duck_under_voice": true,
+        "volume_db": -6.0
+      },
+      "rationale": "Sensory apex: the sound, sight, and sacred geometry of pouring injera."
+    },
+    {
+      "id": "shot_04",
+      "shot_number": 4,
+      "duration_sec": 9.0,
+      "shot_type": "medium_shot",
+      "camera_motion": "slow_pull_back",
+      "image_prompt": "A sunlit wooden kitchen doorway framed by draped sheer curtains, two young Ethiopian children (boy and girl) peeking eagerly into the kitchen, smelling the aroma with wide curious eyes and gentle smiles, soft morning sunbeams illuminating their faces. Cinematic documentary style.",
+      "motion_prompt": "Slow gentle pull back showing the children leaning slightly forward through the doorframe, sniffing the air with delight.",
+      "narration": {
+        "text_amharic": "የእርሾው መዓዛ ወደ ውጭ ሲናኝ፡ እኛም ሳንነጋገር በሩ ላይ ተሰልፈን እንጠብቃለን።",
+        "subtitle_english": "As the warm sourdough aroma drifts outside, we line up silently by the doorway, waiting.",
+        "voice_style": "nostalgic, playful, tender"
+      },
+      "music_cue": {
+        "theme": "childhood_innocence_melody",
+        "duck_under_voice": true,
+        "volume_db": -5.0
+      },
+      "rationale": "Pivots the perspective to the children, establishing the longing and shared family ritual."
+    },
+    {
+      "id": "shot_05",
+      "shot_number": 5,
+      "duration_sec": 9.0,
+      "shot_type": "medium_shot",
+      "camera_motion": "slow_pan_left",
+      "image_prompt": "Interior kitchen counter with a colorful traditional woven straw mesob basket, a tall stack of freshly baked soft spongy injera with thousands of tiny eyes (ayen), steam wafting off the top, mother lifting another finished sheet with a woven straw sefed mat, but the children in background gaze past the mesob toward the stove. Warm golden illumination.",
+      "motion_prompt": "Slow pan left from the tall injera stack in the mesob toward the mitad, lingering on the anticipation.",
+      "narration": {
+        "text_amharic": "ለስላሳዎቹ እንጀራዎች በስፌድ ተነስተው መሶቡ ላይ ይደራረባሉ፤ የእኛ አይን ግን ሌላ ቦታ ነው።",
+        "subtitle_english": "The soft injera are stacked high in the woven mesob; but our eyes are on something else.",
+        "voice_style": "wry, knowing, affectionate"
+      },
+      "music_cue": {
+        "theme": "anticipation_bass_pluck",
+        "duck_under_voice": true,
+        "volume_db": -6.0
+      },
+      "rationale": "Builds narrative tension and irony: the mountain of ordinary injera isn't what the kids came for."
+    },
+    {
+      "id": "shot_06",
+      "shot_number": 6,
+      "duration_sec": 9.0,
+      "shot_type": "medium_close_up",
+      "camera_motion": "locked_off",
+      "image_prompt": "Mother setting down the woven lid beside the mitad, smiling tenderly knowingly to herself, letting the very last thin layer of injera remain flat on the hot earthenware griddle as the fire settles into glowing embers. Soft chiaroscuro lighting, emotional resonance.",
+      "motion_prompt": "Camera locked off, mother's subtle loving glance toward the doorway, quiet smoke curling gently.",
+      "narration": {
+        "text_amharic": "ጋግታ ስትጨርስ፡ የመጨረሻዋን ስስ እንጀራ እሳቱ ላይ ለብቻዋ ትተዋታለች።",
+        "subtitle_english": "When the baking ends, she leaves the very last thin injera alone over the coals.",
+        "voice_style": "reverent, affectionate, heartwarming"
+      },
+      "music_cue": {
+        "theme": "warm_theme_affirmation",
+        "duck_under_voice": true,
+        "volume_db": -6.0
+      },
+      "rationale": "The mother's deliberate act of love: she knows exactly what her children are waiting for."
+    },
+    {
+      "id": "shot_07",
+      "shot_number": 7,
+      "duration_sec": 9.0,
+      "shot_type": "extreme_close_up",
+      "camera_motion": "slow_push_in",
+      "image_prompt": "Extreme macro close-up of the thin injera crisping on the dark clay mitad, golden amber toasted edges curling upward gracefully, crispy honeycomb texture, toasted bubbles crackling softly with dry heat, beautiful warm micro-texture details. Cinematic macro photography.",
+      "motion_prompt": "Micro slow push in as heat waves shimmer subtly and the golden edge of the injera curls up dry and crisp.",
+      "narration": {
+        "text_amharic": "በምጣዱ ግልገት ቀስ በቀስ ትደርቃለች፤ ዳርዳሯም ወርቃማ ሆኖ እየተጠቀለለ ይፈረከከሳል።",
+        "subtitle_english": "In the dying warmth, it slowly dries; its golden edges curl crisp and brittle.",
+        "voice_style": "tactile, sensory, whispered awe"
+      },
+      "music_cue": {
+        "theme": "delicate_krar_harmonics",
+        "duck_under_voice": true,
+        "volume_db": -6.0
+      },
+      "rationale": "The visual climax of the transformation from soft fermented bread into the prized crunchy delicacy."
+    },
+    {
+      "id": "shot_08",
+      "shot_number": 8,
+      "duration_sec": 9.0,
+      "shot_type": "close_up",
+      "camera_motion": "slow_pull_back",
+      "image_prompt": "Mother's gentle weathered hands lifting and breaking the golden crispy toasted injera crust in half with a visible clean snap, small fragments falling, passing the warm crunchy pieces to the small eager hands of her smiling children. Golden hour light bathing their connected hands, sheer warmth and love.",
+      "motion_prompt": "Slow pull back from the breaking crispy crust to reveal mother and children smiling warmly together.",
+      "narration": {
+        "text_amharic": "እጇን ሰዳ ቆርሳ ስታካፍለን፡ ያ ጥርት ያለ ጣፋጭ ቆርቆር፡ የመላው ቤታችን እና የፍቅር ጣዕም ነው።",
+        "subtitle_english": "Breaking it between her hands to share: that sweet, crunchy crust is the enduring taste of home.",
+        "voice_style": "deep emotional payoff, resonant, peaceful"
+      },
+      "music_cue": {
+        "theme": "full_tizita_resolution",
+        "duck_under_voice": true,
+        "volume_db": -4.0
+      },
+      "rationale": "Emotional resolution: food as love, generational memory, and cultural belonging."
+    }
+  ]
+}

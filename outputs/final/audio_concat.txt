@@ -1,0 +1,8 @@
+file 'C:/Users/abc/Downloads/delivery challenge/outputs/audio/shot_01.wav'
+file 'C:/Users/abc/Downloads/delivery challenge/outputs/audio/shot_02.wav'
+file 'C:/Users/abc/Downloads/delivery challenge/outputs/audio/shot_03.wav'
+file 'C:/Users/abc/Downloads/delivery challenge/outputs/audio/shot_04.wav'
+file 'C:/Users/abc/Downloads/delivery challenge/outputs/audio/shot_05.wav'
+file 'C:/Users/abc/Downloads/delivery challenge/outputs/audio/shot_06.wav'
+file 'C:/Users/abc/Downloads/delivery challenge/outputs/audio/shot_07.wav'
+file 'C:/Users/abc/Downloads/delivery challenge/outputs/audio/shot_08.wav'

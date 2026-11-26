@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StoryboardSchema",
+  "description": "Validated contract between pipeline stages for The Heritage Short AI content generation",
+  "type": "object",
+  "required": [
+    "title",
+    "version",
+    "target_aspect_ratios",
+    "style_block",
+    "character_definition",
+    "shots"
+  ],
+  "properties": {
+    "title": { "type": "string" },
+    "version": { "type": "string" },
+    "target_aspect_ratios": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["16:9", "9:16"] }
+    },
+    "total_target_duration_sec": { "type": "number", "minimum": 60, "maximum": 90 },
+    "style_block": { "type": "string" },
+    "character_definition": {
+      "type": "object",
+      "required": ["name", "appearance", "wardrobe"],
+      "properties": {
+        "name": { "type": "string" },
+        "appearance": { "type": "string" },
+        "wardrobe": { "type": "string" }
+      }
+    },
+    "audio_defaults": {
+      "type": "object",
+      "properties": {
+        "tts_model": { "type": "string" },
+        "sample_rate": { "type": "integer" },
+        "target_lufs": { "type": "number" },
+        "true_peak_db": { "type": "number" }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "shot_number",
+          "duration_sec",
+          "shot_type",
+          "camera_motion",
+          "image_prompt",
+          "motion_prompt",
+          "narration",
+          "music_cue",
+          "rationale"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "shot_number": { "type": "integer", "minimum": 1 },
+          "duration_sec": { "type": "number", "minimum": 2, "maximum": 15 },
+          "shot_type": {
+            "type": "string",
+            "enum": [
+              "establishing_shot",
+              "wide_shot",
+              "medium_shot",
+              "medium_close_up",
+              "close_up",
+              "extreme_close_up",
+              "insert_shot",
+              "cutaway"
+            ]
+          },
+          "camera_motion": {
+            "type": "string",
+            "enum": [
+              "locked_off",
+              "slow_push_in",
+              "slow_pull_back",
+              "slow_pan_right",
+              "slow_pan_left",
+              "tilt_down",
+              "tilt_up",
+              "gentle_handheld"
+            ]
+          },
+          "image_prompt": { "type": "string" },
+          "motion_prompt": { "type": "string" },
+          "narration": {
+            "type": "object",
+            "required": ["text_amharic", "subtitle_english", "voice_style"],
+            "properties": {
+              "text_amharic": { "type": "string" },
+              "subtitle_english": { "type": "string" },
+              "voice_style": { "type": "string" }
+            }
+          },
+          "music_cue": {
+            "type": "object",
+            "required": ["theme", "duck_under_voice"],
+            "properties": {
+              "theme": { "type": "string" },
+              "duck_under_voice": { "type": "boolean" },
+              "volume_db": { "type": "number" }
+            }
+          },
+          "rationale": { "type": "string" }
+        }
+      }
+    }
+  }
+}
